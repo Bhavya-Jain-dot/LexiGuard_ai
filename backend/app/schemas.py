@@ -29,6 +29,12 @@ class Clause(BaseModel):
     page: int | None = None
 
 
+class ExtractedTable(BaseModel):
+    id: str
+    page: int | None = None
+    rows: list[list[str]]
+
+
 class Risk(BaseModel):
     id: str
     title: str
@@ -61,6 +67,8 @@ class DocumentAnalysis(BaseModel):
     missing_clauses: list[MissingClause]
     processing_ms: int
     extraction_method: Literal["native_pdf", "docx", "plain_text", "ocr"]
+    ocr_average_confidence: float | None = Field(default=None, ge=0, le=100)
+    tables: list[ExtractedTable] = Field(default_factory=list)
     # Stored to support grounded Q&A and re-indexing; API routes exclude it from public responses.
     source_text: str = ""
 

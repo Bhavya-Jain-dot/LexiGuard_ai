@@ -106,7 +106,17 @@ Open a result and verify its excerpt comes from the displayed contract. The app 
 
 ### E. Dashboard
 
-Return to **Dashboard** after uploading all five files.
+### E. Table recognition
+
+1. Upload `06-contract-pricing-table.csv`.
+2. Open its review page.
+3. Click the **Tables (1)** tab.
+
+Expected result: the four-column pricing table is displayed with Service, Description, Price, and Payment Terms. This also verifies the table-extraction API path used for DOCX tables and compatible native-PDF tables.
+
+### F. Dashboard
+
+Return to **Dashboard** after uploading all six files.
 
 Check that:
 
@@ -115,7 +125,7 @@ Check that:
 - Clause coverage and document mix charts have data.
 - Recent contract reviews link to the correct review pages.
 
-### F. Evaluation lab
+### G. Evaluation lab
 
 1. Open **Evaluation**.
 2. Click **Load sample**, then **Run benchmark**.
@@ -162,7 +172,7 @@ These are intentional safety checks:
 | Action | Expected result |
 |---|---|
 | Upload no file, then Start review | “Choose at least one contract.” |
-| Upload an image-only/scanned PDF | Clear message explaining that the production OCR worker is required |
+| Upload an image-only/scanned PDF without Tesseract installed | Clear message explaining how to install Tesseract OCR |
 | Upload more than 10 files | Clear limit message |
 | Search with one character | Clear validation message |
 | Compare the same file with itself | “Choose two different reviewed contracts.” |
@@ -170,4 +180,4 @@ These are intentional safety checks:
 
 ## 7. What is deliberately simplified
 
-The local version gives repeatable, evidence-based results without paid accounts. It does not yet run PaddleOCR/EasyOCR for scans, multi-user authentication, Celery/Redis queues, MongoDB/Qdrant storage, or a deployed cloud environment. Those production services are the next deployment integrations; the test kit verifies the implemented core workflow thoroughly.
+The local version gives repeatable, evidence-based results without paid accounts. It supports scanned-document OCR after free Tesseract OCR is installed, but does not bundle it. Multi-user authentication, Celery/Redis queues, MongoDB/Qdrant storage, and a production cloud data architecture remain future deployment integrations.

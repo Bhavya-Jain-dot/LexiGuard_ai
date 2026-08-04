@@ -6,8 +6,8 @@ LexiGuard AI is a legal-document intelligence platform for reviewing contracts. 
 
 ## What it does
 
-- Upload **PDF, DOCX, TXT, Markdown, or CSV** contracts.
-- Extract native PDF/DOCX/text content.
+- Upload **PDF, DOCX, TXT, Markdown, CSV, PNG, JPG, JPEG, or TIFF** contracts.
+- Extract native PDF/DOCX/text content, recognize document tables, and OCR scanned PDFs/images when Tesseract is installed.
 - Classify contracts (NDA, SaaS, Service Agreement, Employment Agreement, and more).
 - Detect key clauses, extract key details, and assign evidence/confidence.
 - Identify missing protections and risks such as uncapped liability or unclear payments.
@@ -24,7 +24,7 @@ LexiGuard AI is a legal-document intelligence platform for reviewing contracts. 
 |---|---|
 | Web app | Next.js 15, TypeScript, Tailwind CSS, React Hook Form, Zod, Recharts, Framer Motion |
 | API | Python, FastAPI, Pydantic, Uvicorn |
-| Extraction | PyMuPDF for native PDFs; python-docx for DOCX |
+| Extraction | PyMuPDF for native PDFs/tables; python-docx for DOCX tables; Tesseract for scanned-document OCR |
 | Local analysis | Evidence-first clause/risk rules and deterministic evaluation |
 | Optional AI | Google Gemini 2.5 Flash API for executive-summary refinement |
 | Development storage | Local JSON document repository |
@@ -48,6 +48,7 @@ Install these first:
 - [Python 3.12+](https://www.python.org/downloads/)
 - Git (only needed to publish to GitHub)
 - Docker Desktop (optional; only needed for Docker deployment)
+- Tesseract OCR (optional; needed only for scanned PDFs or image uploads)
 
 Check the installed versions:
 
@@ -98,7 +99,7 @@ To stop either server, click its terminal and press `Ctrl + C`.
 1. Open http://localhost:3000.
 2. Click **Analyze contract**.
 3. Click **Choose files**.
-4. Select a PDF, DOCX, TXT, Markdown, or CSV file.
+4. Select a PDF, DOCX, TXT, Markdown, CSV, PNG, JPG, JPEG, or TIFF file.
 5. Confirm that the filename appears in the green selected-file message.
 6. Click **Start review**.
 
@@ -159,6 +160,10 @@ Open **Dashboard** to see uploaded contract counts, average risk score, processi
 
 Open **Evaluation**, click **Load sample**, and then **Run benchmark**. The metrics report clause precision, recall, F1, risk accuracy, missing-clause accuracy, latency, and throughput.
 
+### 8. View recognized tables
+
+Upload `backend/fixtures/manual-tests/06-contract-pricing-table.csv`, then open the completed review. The **Tables** tab displays recognized rows and columns. DOCX tables and compatible native-PDF tables are also extracted and shown in this tab.
+
 ## Full test material
 
 These ready-made test documents are included:
@@ -170,6 +175,7 @@ These ready-made test documents are included:
 | `03-saas-version-1.txt` | Original contract for comparison |
 | `04-saas-version-2.txt` | Revised contract with material legal changes |
 | `05-data-privacy-search.txt` | GDPR and data-retention search |
+| `06-contract-pricing-table.csv` | Table recognition and table display |
 
 Read the complete click-by-click testing guide here:
 
@@ -223,6 +229,22 @@ GEMINI_API_KEY=your_google_ai_studio_key_here
 When configured, Gemini 2.5 Flash refines the executive summary with a strict JSON prompt. Clause extraction, risks, citations, and question grounding remain evidence-based local functions.
 
 **Never commit `backend/.env` to GitHub.** It is already ignored by `.gitignore`.
+
+## Optional scanned-document OCR setup
+
+OCR is available for PNG, JPG, JPEG, TIFF, and image-only/scanned PDFs through the local Tesseract engine.
+
+1. Install [Tesseract OCR for Windows](https://github.com/UB-Mannheim/tesseract/wiki).
+2. During installation, ensure Tesseract is added to your system `PATH` (or restart Windows after installation).
+3. Open a new PowerShell window and verify:
+
+```powershell
+tesseract --version
+```
+
+4. Restart the LexiGuard API and upload a scanned image or scanned PDF.
+
+The review page displays `OCR confidence` and an OCR completion message. If Tesseract is not installed, the app gives a clear setup message instead of producing a made-up result.
 
 ## Deploy locally with Docker
 
@@ -319,14 +341,14 @@ For a real multi-user deployment, implement and configure the prepared integrati
 | A text file does not appear after choosing it | Use **Choose files**, select a `.txt` file, verify the green filename message, then click **Start review** |
 | PowerShell will not activate `.venv` | Run `Set-ExecutionPolicy -Scope Process Bypass` in that terminal |
 | Port 3000 or 8000 is already used | Stop the earlier server with `Ctrl + C`, or choose another port and update the API URL |
-| Scanned/image-only PDF fails | This demo supports native-text PDFs. Enable a PaddleOCR/EasyOCR worker for scanned documents |
+| Scanned/image-only PDF fails | Install Tesseract OCR, open a new terminal, verify with `tesseract --version`, then restart the API |
 | Old comparison result does not reflect new rules | Restart the API and re-upload both files; stored analyses preserve the result created at upload time |
 | Vercel works but uploads fail | Confirm `NEXT_PUBLIC_API_BASE_URL` includes `/api/v1`, and Render `CORS_ORIGINS` exactly matches the Vercel URL |
 
 ## Current scope and intentional simplifications
 
-- Native PDF/DOCX/text extraction is included.
-- Image-only/scanned PDFs return a clear message because PaddleOCR/EasyOCR is not bundled in this local build.
+- Native PDF/DOCX/text extraction and table recognition are included.
+- Image-only/scanned PDFs and images are supported when the free local Tesseract OCR engine is installed; that engine is not bundled in this repository.
 - The demo uses a single workspace rather than real authentication and roles.
 - The demo uses local JSON storage rather than MongoDB/Qdrant/Redis/Celery.
 - The local rules are repeatable for testing; Gemini is optional and only enhances summaries.

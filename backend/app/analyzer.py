@@ -7,7 +7,7 @@ import uuid
 from collections import Counter
 from datetime import datetime, timezone
 
-from .schemas import Clause, DocumentAnalysis, Evidence, ExtractedField, MissingClause, Risk
+from .schemas import Clause, DocumentAnalysis, Evidence, ExtractedField, ExtractedTable, MissingClause, Risk
 
 
 CLAUSE_RULES: dict[str, tuple[str, ...]] = {
@@ -163,7 +163,7 @@ def _summary(category: str, fields: list[ExtractedField], clauses: list[Clause],
     return f"{sentence} The review found {len(risks)} potential issue(s)" + (f", led by {urgent}" if urgent else "") + ". Review highlighted clauses and obtain legal advice before signing."
 
 
-def analyse_document(filename: str, text: str, page_count: int, method: str) -> DocumentAnalysis:
+def analyse_document(filename: str, text: str, page_count: int, method: str, tables: list[ExtractedTable] | None = None, ocr_average_confidence: float | None = None) -> DocumentAnalysis:
     started = time.perf_counter()
     clean_text = re.sub(r"\r\n?", "\n", text).strip()
     if len(clean_text) < 20:
@@ -181,6 +181,7 @@ def analyse_document(filename: str, text: str, page_count: int, method: str) -> 
         category_confidence=category_confidence, page_count=page_count, text_length=len(clean_text), risk_score=risk_score,
         summary=_summary(category, fields, clauses, risks), fields=fields, clauses=clauses, risks=risks,
         missing_clauses=missing, processing_ms=processing_ms, extraction_method=method, source_text=clean_text,
+        tables=tables or [], ocr_average_confidence=ocr_average_confidence,
     )
 
 

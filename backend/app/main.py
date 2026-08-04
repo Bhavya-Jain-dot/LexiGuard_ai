@@ -69,7 +69,7 @@ def get_document(document_id: str) -> dict:
 
 
 @app.post("/api/v1/documents/analyze", dependencies=[Depends(rate_limit)], tags=["documents"])
-async def analyze_documents(files: list[UploadFile] = File(..., description="PDF, DOCX, TXT, Markdown or CSV contract files")) -> list[dict]:
+async def analyze_documents(files: list[UploadFile] = File(..., description="PDF, DOCX, TXT, Markdown, CSV, PNG, JPG, JPEG, or TIFF contract files")) -> list[dict]:
     if len(files) > 10:
         raise HTTPException(422, "Upload up to 10 documents at a time.")
     analysed = []
@@ -78,7 +78,7 @@ async def analyze_documents(files: list[UploadFile] = File(..., description="PDF
         if len(content) > 25 * 1024 * 1024:
             raise HTTPException(413, f"{uploaded.filename} is larger than the 25 MB limit.")
         extracted = extract_text(uploaded.filename or "untitled.txt", content)
-        analysis = await asyncio.to_thread(analyse_document, uploaded.filename or "untitled.txt", normalise(extracted.text), extracted.pages, extracted.method)
+        analysis = await asyncio.to_thread(analyse_document, uploaded.filename or "untitled.txt", normalise(extracted.text), extracted.pages, extracted.method, extracted.tables, extracted.ocr_average_confidence)
         findings = "; ".join(f"{risk.severity}: {risk.title}" for risk in analysis.risks)
         analysis.summary = await enhance_summary(analysis.source_text, findings, analysis.summary)
         repository.save(analysis)

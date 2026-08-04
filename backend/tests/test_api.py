@@ -52,6 +52,8 @@ def test_risk_search_comparison_dashboard_and_evaluation(tmp_path: Path) -> None
     version_one = upload(client, "03-saas-version-1.txt")
     version_two = upload(client, "04-saas-version-2.txt")
     privacy = upload(client, "05-data-privacy-search.txt")
+    pricing_table = upload(client, "06-contract-pricing-table.csv")
+    assert pricing_table["tables"][0]["rows"][0] == ["Service", "Description", "Price (USD)", "Payment Terms"]
     search = client.get("/api/v1/search", params={"query": "GDPR data retention"})
     assert search.status_code == 200
     assert any(result["document_id"] == privacy["id"] for result in search.json())
@@ -62,7 +64,7 @@ def test_risk_search_comparison_dashboard_and_evaluation(tmp_path: Path) -> None
 
     dashboard = client.get("/api/v1/dashboard")
     assert dashboard.status_code == 200
-    assert dashboard.json()["total_contracts"] == 4
+    assert dashboard.json()["total_contracts"] == 5
 
     benchmark = client.post("/api/v1/evaluation/run", json={"records": [{"text": "Confidential Information shall not be disclosed. This Agreement is governed by the laws of New York. Either party may terminate on written notice. Disputes shall be resolved by arbitration.", "expected_clauses": ["Confidentiality", "Governing Law", "Termination", "Dispute Resolution", "Arbitration"], "expected_risks": [], "expected_missing_clauses": []}]})
     assert benchmark.status_code == 200
