@@ -1,0 +1,17 @@
+SERVICES AGREEMENT
+
+This Services Agreement is made on January 1, 2026 between Acme Inc. ("Customer") and Beta Studio LLC ("Provider"). Provider will deliver design and implementation services described in each statement of work.
+
+Payment Terms. Customer will pay fees stated in each invoice within 30 days of receipt. Late payments may accrue interest at 1% per month.
+
+Confidentiality. Each party shall protect the other party's Confidential Information and shall not disclose it except to personnel with a need to know.
+
+Intellectual Property. Upon full payment, Customer owns the deliverables created specifically for Customer. Provider retains ownership of its pre-existing materials.
+
+Limitation of Liability. Except for payment obligations, neither party's aggregate liability will exceed the fees paid under this Agreement in the 12 months before the claim.
+
+Termination. Either party may terminate this Agreement for material breach if the breach is not cured within 30 days after written notice.
+
+Governing Law. This Agreement is governed by the laws of the State of California.
+
+Force Majeure. Neither party is responsible for delay caused by events beyond its reasonable control.

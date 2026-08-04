@@ -1,0 +1,9 @@
+SERVICES AGREEMENT
+
+This Services Agreement is between RapidBuild Ltd. ("Provider") and Green Valley Retail Inc. ("Customer"). Provider will provide software implementation services requested by Customer.
+
+Payment Terms. Customer will pay Provider for the services after work is completed.
+
+Liability. Provider's liability under this Agreement is unlimited. Customer will indemnify and hold Provider harmless from all losses, claims, and expenses of any kind.
+
+Governing Law. This Agreement is governed by the laws of California.

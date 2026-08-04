@@ -1,0 +1,13 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement is made as of January 15, 2026 between Northstar Analytics Inc. ("Disclosing Party") and Horizon Labs LLC ("Receiving Party"). The parties wish to evaluate a possible business relationship.
+
+1. Confidentiality. Confidential Information includes all non-public technical, commercial, financial, and customer information disclosed by either party. The Receiving Party shall use Confidential Information solely to evaluate the relationship and shall not disclose it to any third party except its employees and professional advisers who are bound by confidentiality obligations.
+
+2. Termination. Either party may terminate this Agreement by providing 30 days written notice to the other party. The confidentiality obligations survive termination for three years.
+
+3. Governing Law. This Agreement is governed by the laws of the State of New York, without regard to conflict-of-laws rules.
+
+4. Dispute Resolution. The parties will first attempt good-faith negotiation. Any unresolved dispute shall be resolved by binding arbitration in New York City under the AAA Commercial Arbitration Rules.
+
+5. Notices. Notices must be in writing and delivered by courier or email to the addresses specified by each party.

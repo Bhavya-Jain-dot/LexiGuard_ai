@@ -1,0 +1,7 @@
+DATA PROCESSING ADDENDUM
+
+Data Privacy. Processor may process Personal Data only on documented instructions from Controller. Processor will comply with GDPR, implement encryption and access controls, notify Controller of a security breach without undue delay, and delete or return Personal Data at the end of the services.
+
+Data Retention. Backup copies will be retained for no more than 30 days after deletion, except where a longer period is required by law.
+
+Audit Rights. Controller may audit Processor's compliance with this addendum once each year on reasonable written notice.

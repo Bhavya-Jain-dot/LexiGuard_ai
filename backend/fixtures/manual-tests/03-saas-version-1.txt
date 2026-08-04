@@ -1,0 +1,17 @@
+SAAS SUBSCRIPTION AGREEMENT — VERSION 1
+
+This SaaS Agreement is between Atlas Commerce Inc. ("Customer") and CloudForge Systems LLC ("Provider"). Provider will make its subscription services available to Customer.
+
+Payment Terms. Customer will pay the subscription fees shown on each invoice within Net 30 days of receipt. Fees are billed annually in advance.
+
+Limitation of Liability. Except for fraud and willful misconduct, each party's aggregate liability is capped at the fees paid by Customer in the 12 months preceding the claim.
+
+Termination. Either party may terminate for material breach if the breach is not cured within 30 days after written notice. Customer may terminate for convenience on 30 days written notice.
+
+Intellectual Property. Customer owns Customer Data. Provider retains ownership of its pre-existing intellectual property and grants Customer a limited subscription license.
+
+Data Privacy. Provider will process Personal Data only to provide the services, maintain appropriate security safeguards, notify Customer of a security breach, and comply with GDPR where applicable.
+
+Renewal. The subscription will renew automatically for one-year terms unless either party provides notice of non-renewal at least 45 days before the end of the current term.
+
+Governing Law. This Agreement is governed by the laws of Delaware.

@@ -1,0 +1,9 @@
+export type Severity = "low" | "medium" | "high" | "critical";
+export type Clause = { id: string; title: string; text: string; confidence: number; page?: number };
+export type Risk = { id: string; title: string; severity: Severity; explanation: string; recommendation: string; clause_ids: string[] };
+export type MissingClause = { title: string; severity: Severity; reason: string };
+export type ExtractedField = { label: string; value: string | null; confidence: number; evidence?: { clause_id?: string; quote: string; page?: number } | null };
+export type DocumentAnalysis = { id: string; filename: string; created_at: string; status: "completed" | "failed"; category: string; category_confidence: number; page_count: number; text_length: number; risk_score: number; summary: string; fields: ExtractedField[]; clauses: Clause[]; risks: Risk[]; missing_clauses: MissingClause[]; processing_ms: number; extraction_method: string };
+export type DashboardStats = { total_contracts: number; reviewed_this_month: number; average_processing_seconds: number; average_risk_score: number; review_completion_rate: number; categories: Record<string, number>; risks: Record<string, number>; clause_frequency: Record<string, number>; confidence_distribution: Record<string, number> };
+export type SearchResult = { document_id: string; filename: string; clause_id: string; clause_title: string; excerpt: string; score: number };
+export type Comparison = { baseline_id: string; revised_id: string; summary: string; changes: { area: string; type: "added" | "removed" | "modified"; before?: string; after?: string; implication: string }[] };
