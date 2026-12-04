@@ -4,7 +4,7 @@ AI-powered contract review platform. Upload a contract and get its clauses, risk
 
 > **Disclaimer:** This is a portfolio/demo project, **not legal advice**. Do not upload confidential or real legal documents. Always have qualified legal counsel review a contract before signing it.
 
-![LexiGuard AI dashboard](C:\Users\Lenovo\Downloads\LexiGuard AI (clickable)@2x.png)
+![LexiGuard AI dashboard](LexiGuard AI (clickable)@2x.png)
 
 <!-- Add a screenshot or short demo GIF at docs/screenshot.png (create the docs/ folder). -->
 
